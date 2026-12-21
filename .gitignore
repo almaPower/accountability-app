@@ -1,0 +1,24 @@
+# Maven build output
+**/target/
+
+# Node dependencies
+**/node_modules/
+
+# Frontend build output
+frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

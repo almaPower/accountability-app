@@ -1,0 +1,73 @@
+services:
+  # React frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: fitness-frontend:latest
+    container_name: fitness-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - fitness-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    image: api-gateway:latest
+    container_name: api-gateway
+    ports:
+      - "8084:8080"
+    depends_on:
+      - user-service
+      - workout-service
+      - accountability-service
+    networks:
+      - fitness-network
+    restart: unless-stopped
+
+  # User Service
+  user-service:
+    build:
+      context: ./backend/user-service
+      dockerfile: Dockerfile
+    image: user-service:latest
+    expose:
+      - "8081"
+    networks:
+      - fitness-network
+    restart: unless-stopped
+
+  # Workout Service
+  workout-service:
+    build:
+      context: ./backend/workout-service
+      dockerfile: Dockerfile
+    image: workout-service:latest
+    expose:
+      - "8082"
+    networks:
+      - fitness-network
+    restart: unless-stopped
+
+  # Accountability Service
+  accountability-service:
+    build:
+      context: ./backend/accountability-service
+      dockerfile: Dockerfile
+    image: accountability-service:latest
+    expose:
+      - "8083"
+    networks:
+      - fitness-network
+    restart: unless-stopped
+
+networks:
+  fitness-network:
+    external: true
+    name: fitness-network
